@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Candidate Management System</h1>
+            <p class="subtitle">Streamline your recruitment process</p>
+        </header>
+
+        <main>
+            <!-- Add/Edit Candidate Form -->
+            <section class="card form-card">
+                <h2 id="formTitle">Add New Candidate</h2>
+                <form id="candidateForm">
+                    <input type="hidden" id="candidateId">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Age *</label>
+                            <input type="number" id="age" required min="18" max="100" placeholder="25">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" required placeholder="john.doe@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" placeholder="+1 234 567 8900">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="appliedPosition">Applied Position</label>
+                            <input type="text" id="appliedPosition" placeholder="Software Engineer">
+                        </div>
+                        <div class="form-group">
+                            <label for="experience">Experience (years)</label>
+                            <input type="number" id="experience" min="0" placeholder="3">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="skills">Skills</label>
+                        <textarea id="skills" rows="3" placeholder="JavaScript, React, Node.js, PostgreSQL"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select id="status">
+                            <option value="Applied">Applied</option>
+                            <option value="Interviewing">Interviewing</option>
+                            <option value="Hired">Hired</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submitBtn">Add Candidate</button>
+                        <button type="button" class="btn btn-secondary" id="cancelBtn" style="display: none;">Cancel</button>
+                    </div>
+                </form>
+                <div id="formMessage" class="message"></div>
+            </section>
+
+            <!-- Search Bar -->
+            <section class="card search-card">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search by name, email, skills, or position...">
+                    <button onclick="searchCandidates()" class="btn btn-secondary">Search</button>
+                    <button onclick="loadCandidates()" class="btn btn-outline">Show All</button>
+                </div>
+            </section>
+
+            <!-- Candidates Table -->
+            <section class="card table-card">
+                <div class="table-header">
+                    <h2>All Candidates</h2>
+                    <span id="candidateCount" class="count-badge">0</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="candidatesTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Position</th>
+                                <th>Experience</th>
+                                <th>Skills</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="candidatesTableBody">
+                            <tr>
+                                <td colspan="10" class="no-data">Loading candidates...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <h3>Confirm Deletion</h3>
+            <p>Are you sure you want to delete this candidate? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button onclick="confirmDelete()" class="btn btn-danger">Delete</button>
+                <button onclick="closeDeleteModal()" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

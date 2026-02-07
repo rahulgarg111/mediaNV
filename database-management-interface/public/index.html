@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Management Interface</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PostgreSQL Database Management</h1>
+            <p class="subtitle">Simplify database creation and migration tasks</p>
+        </header>
+
+        <main>
+            <!-- Create New Database Section -->
+            <section class="card">
+                <h2>Create New Database</h2>
+                <div class="form-group">
+                    <label for="newDatabaseName">Database Name:</label>
+                    <div class="input-group">
+                        <input
+                            type="text"
+                            id="newDatabaseName"
+                            placeholder="Enter database name (e.g., myapp_db)"
+                            pattern="[a-zA-Z][a-zA-Z0-9_]*"
+                            maxlength="63"
+                        >
+                        <button onclick="createDatabase()" class="btn btn-primary">Create Database</button>
+                    </div>
+                    <small class="help-text">Must start with a letter and contain only letters, numbers, and underscores</small>
+                </div>
+                <div id="createMessage" class="message"></div>
+            </section>
+
+            <!-- Check Existing Database Section -->
+            <section class="card">
+                <h2>Verify Existing Database</h2>
+                <div class="form-group">
+                    <label for="existingDatabaseName">Database Name:</label>
+                    <div class="input-group">
+                        <input
+                            type="text"
+                            id="existingDatabaseName"
+                            placeholder="Enter database name to verify"
+                            pattern="[a-zA-Z][a-zA-Z0-9_]*"
+                            maxlength="63"
+                        >
+                        <button onclick="checkDatabase()" class="btn btn-secondary">Verify Database</button>
+                    </div>
+                </div>
+                <div id="checkMessage" class="message"></div>
+            </section>
+
+            <!-- Database Migration Section -->
+            <section class="card">
+                <h2>Migrate Database</h2>
+                <div class="form-group">
+                    <label for="sourceDatabaseName">Source Database:</label>
+                    <input
+                        type="text"
+                        id="sourceDatabaseName"
+                        placeholder="Database to copy from"
+                        pattern="[a-zA-Z][a-zA-Z0-9_]*"
+                        maxlength="63"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="targetDatabaseName">Target Database:</label>
+                    <input
+                        type="text"
+                        id="targetDatabaseName"
+                        placeholder="Database to copy to"
+                        pattern="[a-zA-Z][a-zA-Z0-9_]*"
+                        maxlength="63"
+                    >
+                </div>
+                <button onclick="migrateDatabase()" class="btn btn-warning">Migrate Database</button>
+                <div id="migrateMessage" class="message"></div>
+                <div id="migrateProgress" class="progress-bar" style="display: none;">
+                    <div class="progress-fill"></div>
+                </div>
+            </section>
+
+            <!-- List All Databases Section -->
+            <section class="card">
+                <h2>Available Databases</h2>
+                <button onclick="listDatabases()" class="btn btn-secondary">Refresh List</button>
+                <div id="databaseList" class="database-list">
+                    <p class="help-text">Click "Refresh List" to view all databases</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
